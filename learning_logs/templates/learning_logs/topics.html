@@ -1,21 +1,47 @@
 {% extends 'learning_logs/base.html' %}
 
+{% block page_header %}
+<h1>Topics</h1>
+{% endblock page_header %}
+
 {% block content %}
 
-<p>Topics</p>
-<ul>
-    {% for topic in topics %} <!-- topic for topic.id-->
-    <li>
-        <a href="{% url 'learning_logs:topic' topic.id %}">
-            {{ topic.text }}</a>
-        <a href="{% url 'learning_logs:delete_topic' topic.id %}">
-            | (Delete)</a>
-    </li>
-    {% empty %}
-    <li>No topics have been added yet.</li>
-    {% endfor %}
+<ul class="list-group border-bottom pb-2 mb-4">
+  {% for topic in topics %}
+  <li class="list-group-item border-0 d-flex justify-content-between align-items-center">
+    <a href="{% url 'learning_logs:topic' topic.id %}">
+      {{ topic.text }}</a>
+    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+      data-bs-target="#deleteTopicModal{{ topic.id }}">
+      Delete
+    </button>
+
+    <!-- Delete Topic Modal -->
+    <div class="modal fade" id="deleteTopicModal{{ topic.id }}" tabindex="-1"
+      aria-labelledby="deleteTopicModalLabel{{ topic.id }}" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="deleteTopicModalLabel{{ topic.id }}">Confirm Deletion</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Are you sure you want to delete the topic "{{ topic.text }}"? All entries for this topic will also be
+            deleted.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <a href="{% url 'learning_logs:delete_topic' topic.id %}" class="btn btn-danger">Delete</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+  {% empty %}
+  <li class="list-group-item border-0">No topics have been added yet.</li>
+  {% endfor %}
 </ul>
 
-<a href="{% url 'learning_logs:new_topic' %}">Add a new topic</a>
+<a href="{% url 'learning_logs:new_topic' %}" class="btn btn-primary">Add a new topic</a>
 
 {% endblock content %}

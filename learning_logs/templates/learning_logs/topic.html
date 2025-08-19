@@ -1,31 +1,57 @@
 {% extends 'learning_logs/base.html' %}
 
+{% block page_header %}
+<h1>{{ topic.text }}</h1>
+{% endblock page_header %}
+
 {% block content %}
 
-<p>Topic: {{ topic.text }}</p>
+<div class="mb-3">
+    <a href="{% url 'learning_logs:new_entry' topic.id %}" class="btn btn-primary">Add new entry</a>
+</div>
 
-<p>Entries:</p>
-<p>
-    <a href="{% url 'learning_logs:new_entry' topic.id %}">Add new entry</a>
-</p>
+{% for entry in entries %}
+<div class="card mb-3">
+    <!-- Card header with timestamp and edit link -->
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <div>
+            {{ entry.date_added|date:'M d, Y H:i' }}
+            <a href="{% url 'learning_logs:edit_entry' entry.id %}" class="btn btn-sm btn-outline-secondary ms-2">
+                Edit
+            </a>
+        </div>
+        <div>
+            <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                data-bs-target="#deleteEntryModal{{ entry.id }}">
+                Delete
+            </button>
+        </div>
+    </div>
+    <!-- Card body with entry text -->
+    <div class="card-body">{{ entry.text|linebreaks }}</div>
 
-<ul>
-    {% for entry in entries %}
-    <li>
-        <p>{{ entry.date_added|date:'M d, Y H:i' }}</p>
-        <p>{{ entry.text|linebreaks }}</p>
-        <p>
-            <a href="{% url 'learning_logs:edit_entry' entry.id %}">
-              Edit entry</a>
-        </p>
-        <p>
-            <a href="{% url 'learning_logs:delete_entry' entry.id %}">
-                Delete entry</a>
-        </p>
-    </li>
-    {% empty %}
-    <li>There are no entries for this topic yet.</li>
-    {% endfor %}
-</ul>
+    <!-- Delete Entry Modal -->
+    <div class="modal fade" id="deleteEntryModal{{ entry.id }}" tabindex="-1"
+        aria-labelledby="deleteEntryModalLabel{{ entry.id }}" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteEntryModalLabel{{ entry.id }}">Confirm Deletion</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to delete this entry?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <a href="{% url 'learning_logs:delete_entry' entry.id %}" class="btn btn-danger">Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% empty %}
+<p>There are no entries for this topic yet.</p>
+{% endfor %}
 
 {% endblock content %}

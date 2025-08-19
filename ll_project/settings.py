@@ -36,6 +36,9 @@ INSTALLED_APPS = [
     # 'debug_toolbar',
     'accounts',
 
+    # Third party apps.
+    'django_bootstrap5',
+
     # Default django apps
     'django.contrib.admin',
     'django.contrib.auth',
