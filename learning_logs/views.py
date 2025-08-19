@@ -122,3 +122,18 @@ def delete_entry(request, entry_id):
 
     #Redirect to the topic page
     return redirect('learning_logs:topic', topic_id = topic_id)
+
+@login_required
+def delete_topic(request, topic_id):
+    """Delete an existing topic and all its entries."""
+    topic = Topic.objects.get(id=topic_id)
+    
+    # Check if the topic belongs to the current user
+    if topic.owner != request.user:
+        raise Http404
+    
+    # Delete the topic (and all its entries due to CASCADE)
+    topic.delete()
+    
+    # Redirect to the topics page
+    return redirect('learning_logs:topics')

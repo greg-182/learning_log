@@ -20,4 +20,6 @@ urlpatterns = [                        # list of individual pages that can be re
     path('edit_entry/<int:entry_id>/', views.edit_entry, name='edit_entry'),
     # Page for deleting an entry.
     path('delete_entry/<int:entry_id>/', views.delete_entry, name='delete_entry'),
+    # Page for deleting a topic.
+    path('delete_topic/<int:topic_id>/', views.delete_topic, name='delete_topic'),
 ]
