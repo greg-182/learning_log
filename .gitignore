@@ -88,3 +88,31 @@ coverage.xml
 
 # Backup files
 *.bak
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Secret files
+secrets.json
+*_key.json
+*.pem
+*.key
+
+# Platform.sh specific
+.platform/local/
+
+# Local development settings
+*/settings/local.py
+*/settings/dev.py
+
+# Logs that might contain sensitive data
+logs/
+*.log.*
+
+# Temporary files
+tmp/
+temp/

@@ -1,0 +1,11 @@
+# The services of the project.
+#
+# Each service listed will be deployed in its own container as part of your
+# Platform.sh project.
+#
+# See https://docs.platform.sh/configuration/services.html
+
+# PostgreSQL database service
+db:
+    type: postgresql:14
+    disk: 1024
