@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+from platformshconfig import Config
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -64,7 +65,7 @@ ROOT_URLCONF = 'll_project.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -139,11 +140,11 @@ INTERNAL_IPS = [
 # My settings.
 LOGIN_REDIRECT_URL = 'learning_logs:index'
 LOGOUT_REDIRECT_URL = 'learning_logs:index'
-LOGIN_URL = 'accounts:login'   # when an unauthenticated user requests a page protected by @login_required, django will send the user to URL defined
+# when an unauthenticated user requests a page protected by @login_required, django will send the user to URL defined
+LOGIN_URL = 'accounts:login'
 
 
 # Platform.sh settings.
-from platformshconfig import Config
 
 config = Config()
 if config.is_valid_platform():
@@ -165,5 +166,5 @@ if config.is_valid_platform():
                 'PASSWORD': db_settings['password'],
                 'HOST': db_settings['host'],
                 'PORT': db_settings['port'],
-    },
-}
+            },
+        }
