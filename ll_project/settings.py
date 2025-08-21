@@ -26,9 +26,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'REMOVED_FROM_HISTORY'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-fallback-key-for-dev-only')
 
-# SECURITY WARNING: don't run with debug turned on in production!
+# SECURITY WARNING: don't run with debug turned on in production! False in production?
 # DEBUG = True
 DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() in ('1', 'true', 'yes')
 
@@ -155,12 +155,13 @@ LOGIN_URL = 'accounts:login'
 config = Config()
 if config.is_valid_platform():
     ALLOWED_HOSTS.append('.platformsh.site')
+    # DEBUG = False in production
     DEBUG = True
 
     if config.appDir:
         STATIC_ROOT = Path(config.appDir) / 'static'
     if config.projectEntropy:
-        SECRET_KEY = 'REMOVED_FROM_HISTORY'
+        SECRET_KEY = config.projectEntropy
 
     if not config.in_build():
         db_settings = config.credentials('database')
