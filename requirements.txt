@@ -5,3 +5,4 @@ django-debug-toolbar==6.0.0
 platformshconfig==2.4.0
 sqlparse==0.5.3
 tzdata==2025.2
+python-dotenv==1.0.1
